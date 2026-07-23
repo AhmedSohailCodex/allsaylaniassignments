@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Even Number Grid</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000000;
+            background-image:
+                linear-gradient(rgba(255,59,59,0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,59,59,0.05) 1px, transparent 1px);
+            background-size: 34px 34px;
+            font-family: 'Baloo 2', sans-serif;
+            padding: 40px 16px;
+        }
+
+        .card {
+            background: #0c0c0cee;
+            border: 2px solid #ff3b3b;
+            border-radius: 16px;
+            padding: 40px 36px;
+            width: 100%;
+            max-width: 520px;
+            text-align: center;
+            box-shadow: 0 30px 70px rgba(0,0,0,0.8);
+        }
+
+        h1 {
+            color: #ff3b3b;
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        p.subtitle {
+            color: #6e6e6e;
+            font-size: 14px;
+            margin-bottom: 26px;
+            font-weight: 500;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 13px 16px;
+            background: #131313;
+            border: 2px solid #262626;
+            border-radius: 10px;
+            color: #eaeaea;
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 15px;
+            font-weight: 500;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        input::placeholder { color: #5a5a5a; }
+
+        input:focus { border-color: #ff3b3b; }
+
+        button {
+            padding: 13px 22px;
+            background: #ff3b3b;
+            border: none;
+            border-radius: 10px;
+            color: #000;
+            font-family: 'Baloo 2', sans-serif;
+            font-weight: 800;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.15s ease;
+        }
+
+        button:hover {
+            animation: shake 0.4s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0) rotate(0); }
+            25% { transform: translateX(-3px) rotate(-3deg); }
+            75% { transform: translateX(3px) rotate(3deg); }
+        }
+
+        button:active {
+            transform: scale(0.92);
+        }
+
+        #result {
+            margin-top: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        #result p {
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            background: #131313;
+            border: 2px solid #ff3b3b;
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            color: #fff;
+            font-size: 16px;
+            font-weight: 800;
+            opacity: 0;
+            transform: scale(0.2) rotate(-40deg);
+            animation: hex-pop 0.45s cubic-bezier(.2,1.4,.4,1) forwards;
+        }
+
+        @keyframes hex-pop {
+            to {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        #result p:hover {
+            background: #ff3b3b;
+            color: #000;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h1>Even Number Grid</h1>
+        <p class="subtitle">Give a count, get that many even numbers as tiles</p>
+
+        <div class="input-row">
+            <input id="number" placeholder="Give Number">
+            <button id="button">GENERATE</button>
+        </div>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+
+        let number = document.getElementById("number")
+        let button = document.getElementById("button")
+        let result = document.getElementById("result")
+
+        let even = () => {
+            let numbervalue = number.value
+            result.innerHTML = ""
+            for (x = 1; x <= numbervalue; x++) {
+                let para = `<p style="animation-delay:${(x - 1) * 0.05}s">` + x * 2 + "</p>"
+                result.innerHTML += para
+            }
+
+        }
+
+        button.addEventListener("click", even)
+
+    </script>
+
+</body>
+</html>

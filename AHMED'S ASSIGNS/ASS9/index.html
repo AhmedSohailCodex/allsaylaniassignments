@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Time Calculator</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container{
+            background: #fff;
+            width: 420px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        h1{
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        .input-group{
+            margin-bottom: 20px;
+        }
+
+        label{
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        input{
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #2575fc;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus{
+            border-color: #6a11cb;
+            box-shadow: 0 0 10px rgba(106,17,203,.4);
+        }
+
+        button{
+            width: 100%;
+            padding: 12px;
+            background: #2575fc;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover{
+            background: #6a11cb;
+            transform: translateY(-2px);
+        }
+
+        button:active{
+            transform: scale(0.98);
+        }
+
+        #result{
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 10px;
+            background: #f4f7ff;
+            border-left: 5px solid #2575fc;
+            font-size: 18px;
+            line-height: 1.8;
+            color: #333;
+            box-shadow: inset 0 0 10px rgba(0,0,0,.08);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>⏳ Event Time Calculator</h1>
+
+        <div class="input-group">
+            <label>Today's Date & Time</label>
+            <input type="datetime-local" id="today">
+        </div>
+
+        <div class="input-group">
+            <label>Event Date & Time</label>
+            <input type="datetime-local" id="event">
+        </div>
+
+        <button id="calculate">Calculate Difference</button>
+
+        <div id="result">Result will appear here.</div>
+    </div>
+
+<script>
+
+let today = document.getElementById("today");
+let event = document.getElementById("event");
+let button = document.getElementById("calculate");
+let result = document.getElementById("result");
+
+let gettime = () => {
+
+    let todaytime = new Date(today.value).getTime();
+    let eventtime = new Date(event.value).getTime();
+
+    let time = eventtime - todaytime;
+
+    if (isNaN(todaytime) || isNaN(eventtime)) {
+        result.innerHTML = "⚠ Please select both dates.";
+        return;
+    }
+
+    if (time < 0) {
+        result.innerHTML = "⚠ Event date must be after today's date.";
+        return;
+    }
+
+    let days = Math.floor(time / (1000 * 60 * 60 * 24));
+    let hours = Math.floor((time / (1000 * 60 * 60)) % 24);
+    let min = Math.floor((time / (1000 * 60)) % 60);
+    let sec = Math.floor((time / 1000) % 60);
+    let milisec = time;
+
+    result.innerHTML =
+        "<strong>Days:</strong> " + days + "<br>" +
+        "<strong>Hours:</strong> " + hours + "<br>" +
+        "<strong>Minutes:</strong> " + min + "<br>" +
+        "<strong>Seconds:</strong> " + sec + "<br>" +
+        "<strong>Milliseconds:</strong> " + milisec;
+}
+
+button.addEventListener("click", gettime);
+
+</script>
+
+</body>
+</html>

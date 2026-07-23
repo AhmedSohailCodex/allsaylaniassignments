@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Conditionals Practice</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000000;
+            font-family: 'Baloo 2', 'Segoe UI', sans-serif;
+            padding: 60px 20px;
+        }
+
+        .card {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            background: #0c0c0c;
+            border: 2px solid #ff3b3b;
+            border-radius: 16px;
+            padding: 44px 40px;
+            width: 100%;
+            max-width: 640px;
+            text-align: center;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8), 0 0 25px rgba(255, 59, 59, 0.25);
+        }
+
+        .darken-hover {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .darken-hover::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(circle 90px at var(--mx, 50%) var(--my, 50%),
+                        rgba(255, 20, 20, 0.35) 0%,
+                        rgba(0, 0, 0, 0.6) 45%,
+                        transparent 75%);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .darken-hover:hover::after {
+            opacity: 1;
+        }
+
+        .darken-hover > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            color: #ff3b3b;
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        p.subtitle {
+            color: #6e6e6e;
+            font-size: 15px;
+            margin-bottom: 26px;
+            font-weight: 500;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #1f1f1f;
+            margin: 24px 0 20px;
+        }
+
+        .output-label {
+            color: #6e6e6e;
+            font-size: 13px;
+            letter-spacing: 3px;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        #result {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .exercise {
+            background: #131313;
+            border: 2px solid #2a2a2a;
+            border-left: 5px solid #ff3b3b;
+            border-radius: 8px;
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            text-align: left;
+            transition: border-color 0.25s ease;
+            animation: pop-in 0.4s ease both;
+        }
+
+        .exercise:hover {
+            border-color: #ff3b3b;
+        }
+
+        .exercise .info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .exercise .num {
+            color: #6e6e6e;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .exercise .expr {
+            color: #a0a0a0;
+            font-size: 13px;
+            font-weight: 500;
+            font-family: 'Courier New', monospace;
+        }
+
+        .exercise .val {
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 800;
+            text-align: right;
+            white-space: nowrap;
+            padding-left: 14px;
+        }
+
+        @keyframes pop-in {
+            0% {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .footer-tag {
+            margin-top: 26px;
+            color: #4a4a4a;
+            font-size: 13px;
+            font-style: italic;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card darken-hover">
+        <h1>JS Conditionals Practice</h1>
+        <p class="subtitle">If, else if, and every branch tested</p>
+
+        <hr>
+        <div class="output-label">RESULTS</div>
+        <div id="result"></div>
+        <div class="footer-tag">Logic checked, one branch at a time.</div>
+    </div>
+
+    <script>
+
+        let result = document.getElementById("result");
+
+        document.addEventListener("mousemove", (e) => {
+            document.querySelectorAll(".darken-hover").forEach((el) => {
+                let rect = el.getBoundingClientRect();
+                if (
+                    e.clientX >= rect.left && e.clientX <= rect.right &&
+                    e.clientY >= rect.top && e.clientY <= rect.bottom
+                ) {
+                    let mx = e.clientX - rect.left;
+                    let my = e.clientY - rect.top;
+                    el.style.setProperty("--mx", mx + "px");
+                    el.style.setProperty("--my", my + "px");
+                }
+            });
+        });
+
+        let log = (label, expression, value) => {
+            console.log(value);
+            result.innerHTML += `
+                <div class="exercise darken-hover">
+                    <div class="info">
+                        <span class="num">${label}</span>
+                        <span class="expr">${expression}</span>
+                    </div>
+                    <span class="val">${value}</span>
+                </div>`;
+        };
+
+
+        let number = 2
+        if (number & 1) {
+            log("01 · ODD/EVEN CHECK", "number = 2", number + " is odd ");
+        }
+        else {
+            log("01 · ODD/EVEN CHECK", "number = 2", number + " is even");
+        }
+
+
+
+        let num = -67
+        if (num > 0) {
+            log("02 · SIGN CHECK", "num = -67", num + " is positive");
+        }
+        else if (num == 0) {
+            log("02 · SIGN CHECK", "num = -67", num + " is zero");
+        }
+        else {
+            log("02 · SIGN CHECK", "num = -67", num + " is negative");
+        }
+
+
+
+
+        let a = 50
+        let b = 20
+
+        if (a > b) {
+            log("03 · BIGGER NUMBER", "a = 50, b = 20", a + " is bigger");
+        } else if (b > a) {
+            log("03 · BIGGER NUMBER", "a = 50, b = 20", b + " is bigger");
+        }
+        else {
+            log("03 · BIGGER NUMBER", "a = 50, b = 20", "both are same");
+        }
+
+
+        let marks = 40
+
+        if (marks >= 40) {
+            log("04 · PASS/FAIL", "marks = 40", "pass");
+        } else {
+            log("04 · PASS/FAIL", "marks = 40", "fail");
+        }
+
+
+
+        let guy = 12
+
+        if (guy <= 12) {
+            log("05 · AGE GROUP", "age = 12", "Child");
+        } else if (guy <= 17) {
+            log("05 · AGE GROUP", "age = 12", "Teenager");
+        }
+        else {
+            log("05 · AGE GROUP", "age = 12", "Adult");
+        }
+
+
+
+        let bill = 80
+        if (bill < 500) {
+            log("06 · BILL DISCOUNT", "bill = 80", "no discount");
+        } else if (bill <= 999) {
+            log("06 · BILL DISCOUNT", "bill = 80", "5% discount");
+        }
+        else {
+            log("06 · BILL DISCOUNT", "bill = 80", "10% discount");
+        }
+
+
+
+
+        let units = 150
+
+        if (units > 0 && units <= 100) {
+            log("07 · ELECTRICITY RATE", "units = 150", "Rs 5 per unit");
+        } else if (units >= 101 && units <= 300) {
+            log("07 · ELECTRICITY RATE", "units = 150", "Rs 10 per unit");
+        }
+        else {
+            log("07 · ELECTRICITY RATE", "units = 150", "Rs 20 per unit");
+        }
+
+
+
+
+        let username = "student"
+        let password = "abc123"
+
+        if (username != "student") {
+            log("08 · LOGIN CHECK", 'user = "student"', "Username wrong");
+        }
+        if (password != "abc123") {
+            log("08 · LOGIN CHECK", 'pass = "abc123"', "password wrong");
+        }
+        else {
+            log("08 · LOGIN CHECK", 'user + pass correct', "Login successful");
+        }
+
+
+        let items = 12
+        let Member = true
+
+        if (items > 10 && Member === true) {
+            log("09 · MEMBER DISCOUNT", "items = 12, member = true", "20% discount");
+        } else if (items > 10 && Member === false) {
+            log("09 · MEMBER DISCOUNT", "items = 12, member = true", "10% discount");
+        }
+        else if (items < 10 && Member === true) {
+            log("09 · MEMBER DISCOUNT", "items = 12, member = true", "5% discount");
+        }
+        else {
+            log("09 · MEMBER DISCOUNT", "items = 12, member = true", "no discount");
+        }
+
+    </script>
+
+</body>
+</html>

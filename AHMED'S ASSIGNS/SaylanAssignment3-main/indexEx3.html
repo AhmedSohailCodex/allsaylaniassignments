@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown Launch</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Baloo+2:wght@500;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 50% 120%, #1a0505 0%, #000000 60%);
+            font-family: 'Baloo 2', sans-serif;
+            padding: 40px 16px;
+            overflow-x: hidden;
+        }
+
+        .card {
+            position: relative;
+            background: #0c0c0c;
+            border: 2px solid #ff3b3b;
+            border-radius: 16px;
+            padding: 40px 36px;
+            width: 100%;
+            max-width: 460px;
+            text-align: center;
+            box-shadow: 0 30px 70px rgba(0,0,0,0.85);
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            color: #ff3b3b;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 6px;
+        }
+
+        p.subtitle {
+            color: #6e6e6e;
+            font-size: 14px;
+            margin-bottom: 26px;
+        }
+
+        #countdown {
+            width: 100%;
+            padding: 13px 16px;
+            background: #131313;
+            border: 2px solid #262626;
+            border-radius: 10px;
+            color: #eaeaea;
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        #countdown::placeholder { color: #5a5a5a; }
+        #countdown:focus { border-color: #ff3b3b; }
+
+        button {
+            width: 100%;
+            margin-top: 16px;
+            padding: 14px;
+            background: #ff3b3b;
+            border: none;
+            border-radius: 10px;
+            color: #000;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 800;
+            font-size: 14px;
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.2s ease;
+        }
+
+        button:hover {
+            box-shadow: 0 0 25px rgba(255,59,59,0.6);
+        }
+
+        button:active {
+            transform: translateY(3px) scale(0.98);
+        }
+
+        #result {
+            margin-top: 26px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        #result p {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 30px;
+            font-weight: 800;
+            color: #fff;
+            margin: 0;
+            opacity: 0;
+            transform: translateY(-14px) rotateX(60deg);
+            animation: flip-drop 0.4s ease forwards;
+        }
+
+        @keyframes flip-drop {
+            to {
+                opacity: 1;
+                transform: translateY(0) rotateX(0deg);
+            }
+        }
+
+        #result p.zero {
+            color: #ff3b3b;
+            animation: flip-drop 0.4s ease forwards, liftoff 0.6s ease 0.4s;
+        }
+
+        @keyframes liftoff {
+            0% { text-shadow: 0 0 0 rgba(255,59,59,0); }
+            30% { text-shadow: 0 0 40px rgba(255,59,59,0.9); transform: scale(1.4); }
+            100% { text-shadow: 0 0 0 rgba(255,59,59,0); transform: scale(1); }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h1>COUNTDOWN LAUNCH</h1>
+        <p class="subtitle">Enter T-minus seconds and hit launch</p>
+
+        <input placeholder="Countdown Number" id="countdown">
+        <button id="button">LAUNCH</button>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+
+        let countdown = document.getElementById("countdown")
+        let button = document.getElementById("button")
+        let result = document.getElementById("result")
+
+        let countdownstart = () => {
+            let countdownvalue = countdown.value
+            result.innerHTML = ""
+
+            for (x = countdownvalue; x >= 0; x--) {
+                let delay = (countdownvalue - x) * 0.35
+                let zeroClass = (x == 0) ? " zero" : ""
+                let para = `<p class="${zeroClass.trim()}" style="animation-delay:${delay}s">` + x + "</p>"
+                result.innerHTML += para
+            }
+
+        }
+
+        button.addEventListener("click", countdownstart)
+
+    </script>
+
+</body>
+</html>

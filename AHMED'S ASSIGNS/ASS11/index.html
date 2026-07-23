@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Player Cards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --bg-void: #0a0505;
+    --bg-void-2: #120808;
+    --bg-panel: #170a0a;
+    --bg-panel-2: #200d0d;
+    --line: #3a1414;
+    --gold: #f2c200;
+    --gold-bright: #ffe14d;
+    --gold-dim: #a67e00;
+    --holo-cyan: #ff4d4d;
+    --holo-magenta: #ffb000;
+    --holo-blue: #ff6b3d;
+    --text-main: #f5efe6;
+    --text-dim: #b89a8a;
+    --text-faint: #6b4a42;
+    --danger: #e2342c;
+    --radius: 16px;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html, body{
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(226,52,44,0.14), transparent 60%),
+      radial-gradient(ellipse 700px 600px at 90% 10%, rgba(242,194,0,0.08), transparent 55%),
+      var(--bg-void);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+  }
+
+  body{
+    padding: 56px 24px 90px;
+  }
+
+  /* ---------- HERO ---------- */
+
+  .hero{
+    max-width: 1100px;
+    margin: 0 auto 44px;
+    text-align: center;
+  }
+
+  .eyebrow{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.35em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  h1{
+    font-family: 'Teko', sans-serif;
+    font-weight: 700;
+    font-size: clamp(52px, 9vw, 96px);
+    line-height: 0.95;
+    margin: 0;
+    letter-spacing: 0.01em;
+    background: linear-gradient(100deg, var(--danger) 0%, var(--gold-bright) 30%, #fff2b0 45%, var(--gold-bright) 60%, var(--danger) 100%);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: foil-shift 7s ease-in-out infinite;
+    text-shadow: 0 0 60px rgba(226,52,44,0.2);
+  }
+
+  @keyframes foil-shift{
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .hero p{
+    margin: 10px 0 0;
+    color: var(--text-dim);
+    font-size: 15px;
+  }
+
+  /* ---------- MINT PANEL ---------- */
+
+  .mint-panel{
+    max-width: 720px;
+    margin: 0 auto 64px;
+    background: linear-gradient(180deg, var(--bg-panel) 0%, var(--bg-panel-2) 100%);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 50px -20px rgba(0,0,0,0.7);
+  }
+
+  .mint-panel::before{
+    content: "";
+    position: absolute;
+    top: -1px; left: -1px; right: -1px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--danger), var(--gold), transparent);
+    opacity: 0.7;
+  }
+
+  .mint-label{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .mint-label::after{
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .field-row{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  @media (max-width: 640px){
+    .field-row{ grid-template-columns: 1fr; }
+  }
+
+  .field{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .field label{
+    font-size: 11px;
+    color: var(--text-faint);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  input[type="text"]{
+    background: var(--bg-void-2);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 11px 13px;
+    color: var(--text-main);
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    width: 100%;
+  }
+
+  input[type="text"]::placeholder{ color: var(--text-faint); }
+
+  input[type="text"]:focus{
+    border-color: var(--gold-dim);
+    box-shadow: 0 0 0 3px rgba(242,194,0,0.14);
+    background: #140909;
+  }
+
+  input[type="text"]:focus-visible{
+    outline: 2px solid var(--gold);
+    outline-offset: 1px;
+  }
+
+  button#button{
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg, var(--danger), var(--gold) 55%, var(--gold-bright));
+    background-size: 200% 200%;
+    color: #1a0906;
+    font-family: 'Teko', sans-serif;
+    font-weight: 600;
+    font-size: 20px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.25s ease, background-position 0.4s ease;
+    box-shadow: 0 10px 24px -10px rgba(226,52,44,0.55);
+  }
+
+  button#button:hover{
+    background-position: 100% 0%;
+    box-shadow: 0 14px 30px -10px rgba(242,194,0,0.6);
+    transform: translateY(-1px);
+  }
+
+  button#button:active{
+    transform: translateY(0px) scale(0.99);
+    box-shadow: 0 6px 16px -8px rgba(226,52,44,0.5);
+  }
+
+  button#button:focus-visible{
+    outline: 2px solid var(--gold-bright);
+    outline-offset: 2px;
+  }
+
+  /* ---------- RESULT GRID ---------- */
+
+  #result{
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 26px;
+  }
+
+  .empty-state{
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-faint);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+  }
+
+  /* ---------- CARD ---------- */
+
+  .outer-box{
+    position: relative;
+    border-radius: var(--radius);
+    padding: 1px;
+    background: linear-gradient(150deg, var(--danger), #2a1414 35%, #2a1414 65%, var(--gold));
+    transition: transform 0.08s ease-out, box-shadow 0.35s ease;
+    transform-style: preserve-3d;
+    perspective: 800px;
+    animation: card-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+
+  @keyframes card-in{
+    from{ opacity: 0; transform: translateY(18px) scale(0.96); }
+    to{ opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .outer-box:hover{
+    box-shadow: 0 25px 60px -20px rgba(242,194,0,0.35), 0 0 0 1px rgba(226,52,44,0.4);
+  }
+
+  .card-inner{
+    position: relative;
+    background: linear-gradient(175deg, var(--bg-panel-2), var(--bg-panel) 60%);
+    border-radius: calc(var(--radius) - 1px);
+    overflow: hidden;
+  }
+
+  /* holo sheen layer, driven by mouse position via CSS vars set in JS */
+  .card-inner::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%),
+      rgba(255,255,255,0.16) 0%,
+      rgba(255,77,77,0.12) 22%,
+      rgba(255,176,0,0.10) 40%,
+      transparent 62%);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  .outer-box:hover .card-inner::before{
+    opacity: 1;
+  }
+
+  /* ambient shimmer sweep, always subtly running */
+  .card-inner::after{
+    content: "";
+    position: absolute;
+    top: 0; left: -150%;
+    width: 60%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,0.09) 45%, rgba(242,194,0,0.18) 50%, rgba(255,255,255,0.09) 55%, transparent);
+    animation: shimmer-sweep 5.5s ease-in-out infinite;
+    animation-delay: calc(var(--card-index, 0) * 0.6s);
+  }
+
+  @keyframes shimmer-sweep{
+    0%   { left: -150%; }
+    35%  { left: 150%; }
+    100% { left: 150%; }
+  }
+
+  .img-box{
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 50% 40%, #170b0b, #050303 75%);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .img-box img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    transition: transform 0.5s cubic-bezier(0.2,0.8,0.2,1), filter 0.5s ease;
+    filter: saturate(1.02) contrast(1.03);
+  }
+
+  .outer-box:hover .img-box img{
+    transform: scale(1.03);
+    filter: saturate(1.15) contrast(1.06);
+  }
+
+  .rarity-tag{
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 4;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+    background: rgba(10,5,5,0.8);
+    border: 1px solid rgba(242,194,0,0.45);
+    padding: 4px 8px;
+    border-radius: 6px;
+    backdrop-filter: blur(3px);
+  }
+
+  .info-box{
+    padding: 16px 18px 20px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .name{
+    font-family: 'Teko', sans-serif;
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+    color: var(--text-main);
+  }
+
+  .owner-tag{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--text-dim);
+    background: var(--bg-void-2);
+    border: 1px solid var(--line);
+    padding: 5px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+
+  .owner-tag::before{
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--holo-cyan);
+    box-shadow: 0 0 8px var(--holo-cyan);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+
+</style>
+</head>
+
+<body>
+
+  <div class="hero">
+    <div class="eyebrow">Card Market · Est. Collection</div>
+    <h1>Player Cards</h1>
+    <p>Mint a card, name its owner, watch the foil catch the light.</p>
+  </div>
+
+  <div class="mint-panel">
+    <div class="mint-label">Mint a new card</div>
+    <div class="field-row">
+      <div class="field">
+        <label for="characterinput">Player Name</label>
+        <input type="text" placeholder="e.g. Maradona" id="characterinput">
+      </div>
+      <div class="field">
+        <label for="ownerinput">Owner name</label>
+        <input type="text" placeholder="e.g. AB" id="ownerinput">
+      </div>
+      <div class="field">
+        <label for="thumbinput">Thumbnail URL</label>
+        <input type="text" placeholder="https://…" id="thumbinput">
+      </div>
+    </div>
+    <button id="button">Add Card</button>
+  </div>
+
+  <div id="result"></div>
+
+<script>
+
+  let characterinput = document.getElementById("characterinput")
+  let ownerinput = document.getElementById("ownerinput")
+  let thumbinput = document.getElementById("thumbinput")
+  let button = document.getElementById("button")
+  let result = document.getElementById("result")
+
+  let character = [{
+      name: "Cristiano Ronaldo", ownername: "AB", thumbnail: "https://i.pinimg.com/originals/19/e2/d0/19e2d076cfca21521874da55bfcec395.gif"
+  },
+  {
+      name: "Neymar Jr", ownername: "CD", thumbnail: "https://i.pinimg.com/originals/a6/8f/3f/a68f3f392f5b7566e0d5dcb0505f75e7.gif"
+  },
+  {
+      name: "Buffon", ownername: "EF", thumbnail: "https://i.pinimg.com/736x/4e/6b/d1/4e6bd1f8f954908b1b59e64b4b5099ec.jpg"
+  }
+  ]
+
+  let showcharacter = () => {
+      result.innerHTML = ""
+
+      if (character.length === 0) {
+          result.innerHTML = `<div class="empty-state">No cards minted yet — add one above</div>`
+          return
+      }
+
+      character.forEach((data, i) => {
+          let card = `<div class="outer-box" style="--card-index:${i}">
+            <div class="card-inner">
+              <div class="img-box">
+                <div class="rarity-tag">Collector</div>
+                <img src="${data.thumbnail}" alt="${data.name}">
+              </div>
+              <div class="info-box">
+                <div class="name">${data.name}</div>
+                <div class="owner-tag">${data.ownername}</div>
+              </div>
+            </div>
+          </div>`
+
+          result.innerHTML += card
+      })
+
+      // 3D tilt + holo cursor tracking
+      document.querySelectorAll(".outer-box").forEach((box) => {
+          box.addEventListener("mousemove", (e) => {
+              const rect = box.getBoundingClientRect()
+              const x = e.clientX - rect.left
+              const y = e.clientY - rect.top
+              const px = (x / rect.width) * 100
+              const py = (y / rect.height) * 100
+              const rotateY = ((x / rect.width) - 0.5) * 14
+              const rotateX = ((y / rect.height) - 0.5) * -14
+
+              box.style.setProperty("--mx", px + "%")
+              box.style.setProperty("--my", py + "%")
+              box.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`
+          })
+
+          box.addEventListener("mouseleave", () => {
+              box.style.transform = "rotateX(0deg) rotateY(0deg) scale(1)"
+          })
+      })
+  }
+
+  showcharacter()
+
+  let addcharacter = () => {
+      if (!characterinput.value.trim() || !ownerinput.value.trim()) return
+
+      let characterobj = {
+          name: characterinput.value,
+          thumbnail: thumbinput.value,
+          ownername: ownerinput.value
+      }
+      character.push(characterobj)
+      showcharacter()
+
+      characterinput.value = ""
+      ownerinput.value = ""
+      thumbinput.value = ""
+  }
+
+  button.addEventListener("click", addcharacter)
+
+</script>
+
+</body>
+</html>

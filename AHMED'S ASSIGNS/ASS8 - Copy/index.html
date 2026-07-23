@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown Timer</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000000;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        .card {
+            background: #0c0c0c;
+            border: 1px solid #1f1f1f;
+            border-radius: 14px;
+            padding: 44px 40px;
+            width: 100%;
+            max-width: 460px;
+            text-align: center;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8);
+        }
+
+        h1 {
+            color: #ff3b3b;
+            font-size: 34px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        p.subtitle {
+            color: #6e6e6e;
+            font-size: 15px;
+            margin-bottom: 30px;
+        }
+
+        /* ---- custom date picker ---- */
+        .picker-wrap {
+            position: relative;
+        }
+
+        .date-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: #111111;
+            border: 1px solid #262626;
+            border-radius: 8px;
+            padding: 4px 16px;
+            cursor: pointer;
+            transition: border-color 0.25s ease, background 0.25s ease;
+        }
+
+        .date-box:hover,
+        .date-box.active {
+            border-color: #ff3b3b;
+            background: #151515;
+        }
+
+        .date-box .icon {
+            color: #ff3b3b;
+            font-size: 18px;
+            margin-right: 10px;
+        }
+
+        #display {
+            width: 100%;
+            padding: 13px 0;
+            background: transparent;
+            border: none;
+            color: #eaeaea;
+            font-size: 16px;
+            text-align: left;
+        }
+
+        #display.placeholder {
+            color: #5a5a5a;
+        }
+
+        .panel {
+            position: absolute;
+            top: calc(100% + 10px);
+            left: 0;
+            right: 0;
+            background: #101010;
+            border: 1px solid #2a2a2a;
+            border-radius: 10px;
+            padding: 16px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
+            z-index: 20;
+            display: none;
+            text-align: left;
+        }
+
+        .panel.open {
+            display: block;
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .panel-header .nav {
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            color: #ff3b3b;
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            line-height: 1;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .panel-header .nav:hover {
+            background: #ff3b3b;
+            color: #000;
+            border-color: #ff3b3b;
+        }
+
+        .panel-header .month-label {
+            color: #eaeaea;
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        .weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            margin-bottom: 6px;
+        }
+
+        .weekdays span {
+            color: #6e6e6e;
+            font-size: 11px;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+
+        .days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+        }
+
+        .days button {
+            all: unset;
+            box-sizing: border-box;
+            text-align: center;
+            padding: 8px 0;
+            border-radius: 6px;
+            color: #cccccc;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+            border: 1px solid transparent;
+        }
+
+        .days button.muted {
+            color: #3a3a3a;
+        }
+
+        .days button:hover {
+            border-color: #ff3b3b;
+            color: #ffffff;
+        }
+
+        .days button.today {
+            color: #ff3b3b;
+            font-weight: 700;
+        }
+
+        .days button.selected {
+            background: #ff3b3b;
+            color: #000000;
+            font-weight: 800;
+            border-color: #ff3b3b;
+        }
+
+        .time-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid #232323;
+        }
+
+        .time-row .icon {
+            color: #ff3b3b;
+            font-size: 15px;
+            margin-right: 4px;
+        }
+
+        .time-row select {
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            color: #eaeaea;
+            border-radius: 6px;
+            padding: 6px 8px;
+            font-size: 13px;
+            outline: none;
+            cursor: pointer;
+            transition: border-color 0.2s ease;
+        }
+
+        .time-row select:hover,
+        .time-row select:focus {
+            border-color: #ff3b3b;
+        }
+
+        .panel-footer {
+            margin-top: 16px;
+        }
+
+        .panel-footer button {
+            all: unset;
+            box-sizing: border-box;
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: #ff3b3b;
+            color: #000000;
+            font-weight: 800;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .panel-footer button:hover {
+            background: #e02222;
+        }
+
+        /* ---- rest of UI ---- */
+        button.primary-btn {
+            width: 100%;
+            margin-top: 20px;
+            padding: 16px 18px;
+            background: #ff3b3b;
+            border: none;
+            border-radius: 8px;
+            color: #000000;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.25s ease, transform 0.15s ease;
+        }
+
+        button.primary-btn:hover {
+            background: #e02222;
+        }
+
+        button.primary-btn:active {
+            transform: scale(0.98);
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #1f1f1f;
+            margin: 34px 0 20px;
+        }
+
+        .output-label {
+            color: #6e6e6e;
+            font-size: 13px;
+            letter-spacing: 3px;
+            margin-bottom: 16px;
+        }
+
+        #result:empty {
+            display: none;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .unit {
+            background: #0a0a0a;
+            border-left: 4px solid #ff3b3b;
+            border-radius: 6px;
+            padding: 18px 10px;
+            text-align: left;
+            padding-left: 18px;
+        }
+
+        .unit .value {
+            display: block;
+            color: #ffffff;
+            font-size: 26px;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .unit .label {
+            display: block;
+            margin-top: 4px;
+            color: #6e6e6e;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .footer-tag {
+            margin-top: 22px;
+            color: #4a4a4a;
+            font-size: 13px;
+            font-style: italic;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h1>COUNTDOWN TIMER</h1>
+        <p class="subtitle">Pick a date and see what remains</p>
+
+        <div class="picker-wrap">
+            <div class="date-box" id="dateBox">
+                <span class="icon">&#128197;</span>
+                <span id="display" class="placeholder">date input</span>
+            </div>
+
+            <div class="panel" id="panel">
+                <div class="panel-header">
+                    <button type="button" class="nav" id="prevMonth">&#8249;</button>
+                    <span class="month-label" id="monthLabel"></span>
+                    <button type="button" class="nav" id="nextMonth">&#8250;</button>
+                </div>
+                <div class="weekdays">
+                    <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                </div>
+                <div class="days" id="days"></div>
+                <div class="time-row">
+                    <span class="icon">&#128337;</span>
+                    <select id="hourSelect"></select>
+                    <span style="color:#6e6e6e;">:</span>
+                    <select id="minSelect"></select>
+                </div>
+                <div class="panel-footer">
+                    <button type="button" id="applyBtn">Apply</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- hidden input keeps original datetime-local value so resultingTime() logic stays untouched -->
+        <input type="hidden" id="input">
+
+        <button class="primary-btn" onclick="resultingTime()">GET TIME</button>
+
+        <hr>
+        <div class="output-label">OUTPUT</div>
+        <div id="result"></div>
+        <div class="footer-tag">Every second counts &mdash; make it matter.</div>
+    </div>
+
+    <script>
+        /* ================= original countdown logic (untouched) ================= */
+        let resultingTime = () => {
+
+            let event = document.getElementById("input").value
+
+            let today = new Date().getTime();
+            let future = new Date(event).getTime();
+            let time = future - today;
+
+            let days = Math.floor(time / (1000 * 60 * 60 * 24));
+            let hours = Math.floor((time / (1000 * 60 * 60)) % 24);
+            let min = Math.floor((time / (1000 * 60)) % 60);
+            let sec = Math.floor((time / 1000) % 60);
+
+            document.getElementById("result").innerHTML =
+                `<div class="grid">
+                    <div class="unit"><span class="value">${days}</span><span class="label">Days</span></div>
+                    <div class="unit"><span class="value">${hours}</span><span class="label">Hours</span></div>
+                    <div class="unit"><span class="value">${min}</span><span class="label">Minutes</span></div>
+                    <div class="unit"><span class="value">${sec}</span><span class="label">Seconds</span></div>
+                </div>`;
+        }
+
+        /* ================= custom red calendar picker ================= */
+        const dateBox = document.getElementById("dateBox");
+        const panel = document.getElementById("panel");
+        const daysEl = document.getElementById("days");
+        const monthLabel = document.getElementById("monthLabel");
+        const prevMonth = document.getElementById("prevMonth");
+        const nextMonth = document.getElementById("nextMonth");
+        const hourSelect = document.getElementById("hourSelect");
+        const minSelect = document.getElementById("minSelect");
+        const applyBtn = document.getElementById("applyBtn");
+        const display = document.getElementById("display");
+        const hiddenInput = document.getElementById("input");
+
+        let viewDate = new Date();
+        let selectedDate = null;
+
+        for (let h = 0; h < 24; h++) {
+            let opt = document.createElement("option");
+            opt.value = h;
+            opt.textContent = String(h).padStart(2, "0");
+            hourSelect.appendChild(opt);
+        }
+        for (let m = 0; m < 60; m++) {
+            let opt = document.createElement("option");
+            opt.value = m;
+            opt.textContent = String(m).padStart(2, "0");
+            minSelect.appendChild(opt);
+        }
+        let now = new Date();
+        hourSelect.value = now.getHours();
+        minSelect.value = now.getMinutes();
+
+        const monthNames = ["January","February","March","April","May","June",
+                             "July","August","September","October","November","December"];
+
+        function renderCalendar() {
+            const year = viewDate.getFullYear();
+            const month = viewDate.getMonth();
+            monthLabel.textContent = monthNames[month] + " " + year;
+
+            daysEl.innerHTML = "";
+
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const daysInPrevMonth = new Date(year, month, 0).getDate();
+
+            const todayReal = new Date();
+
+            for (let i = firstDay - 1; i >= 0; i--) {
+                let btn = document.createElement("button");
+                btn.className = "muted";
+                btn.textContent = daysInPrevMonth - i;
+                daysEl.appendChild(btn);
+            }
+
+            for (let d = 1; d <= daysInMonth; d++) {
+                let btn = document.createElement("button");
+                btn.textContent = d;
+
+                let cellDate = new Date(year, month, d);
+
+                if (cellDate.toDateString() === todayReal.toDateString()) {
+                    btn.classList.add("today");
+                }
+                if (selectedDate &&
+                    cellDate.toDateString() === selectedDate.toDateString()) {
+                    btn.classList.add("selected");
+                }
+
+                btn.addEventListener("click", () => {
+                    selectedDate = new Date(year, month, d);
+                    renderCalendar();
+                });
+
+                daysEl.appendChild(btn);
+            }
+
+            const totalCells = firstDay + daysInMonth;
+            const trailing = (7 - (totalCells % 7)) % 7;
+            for (let d = 1; d <= trailing; d++) {
+                let btn = document.createElement("button");
+                btn.className = "muted";
+                btn.textContent = d;
+                daysEl.appendChild(btn);
+            }
+        }
+
+        function pad(n) { return String(n).padStart(2, "0"); }
+
+        dateBox.addEventListener("click", (e) => {
+            panel.classList.toggle("open");
+            dateBox.classList.toggle("active");
+        });
+
+        document.addEventListener("click", (e) => {
+            if (!panel.contains(e.target) && !dateBox.contains(e.target)) {
+                panel.classList.remove("open");
+                dateBox.classList.remove("active");
+            }
+        });
+
+        prevMonth.addEventListener("click", (e) => {
+            e.stopPropagation();
+            viewDate.setMonth(viewDate.getMonth() - 1);
+            renderCalendar();
+        });
+
+        nextMonth.addEventListener("click", (e) => {
+            e.stopPropagation();
+            viewDate.setMonth(viewDate.getMonth() + 1);
+            renderCalendar();
+        });
+
+        panel.addEventListener("click", (e) => e.stopPropagation());
+
+        applyBtn.addEventListener("click", () => {
+            if (!selectedDate) {
+                selectedDate = new Date(viewDate.getFullYear(), viewDate.getMonth(), new Date().getDate());
+            }
+            const h = parseInt(hourSelect.value, 10);
+            const m = parseInt(minSelect.value, 10);
+
+            const finalDate = new Date(
+                selectedDate.getFullYear(),
+                selectedDate.getMonth(),
+                selectedDate.getDate(),
+                h, m
+            );
+
+            const isoLocal = finalDate.getFullYear() + "-" +
+                pad(finalDate.getMonth() + 1) + "-" +
+                pad(finalDate.getDate()) + "T" +
+                pad(finalDate.getHours()) + ":" +
+                pad(finalDate.getMinutes());
+
+            hiddenInput.value = isoLocal;
+
+            display.textContent = monthNames[finalDate.getMonth()] + " " +
+                finalDate.getDate() + ", " + finalDate.getFullYear() +
+                "  " + pad(finalDate.getHours()) + ":" + pad(finalDate.getMinutes());
+            display.classList.remove("placeholder");
+
+            panel.classList.remove("open");
+            dateBox.classList.remove("active");
+        });
+
+        renderCalendar();
+    </script>
+</body>
+</html> 

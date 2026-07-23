@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sum Tower</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000000;
+            font-family: 'Baloo 2', sans-serif;
+            padding: 40px 16px;
+        }
+
+        .card {
+            background: #0c0c0c;
+            border: 2px solid #ff3b3b;
+            border-radius: 16px;
+            padding: 40px 36px;
+            width: 100%;
+            max-width: 460px;
+            text-align: center;
+            box-shadow: 0 30px 70px rgba(0,0,0,0.8);
+        }
+
+        h1 {
+            color: #ff3b3b;
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        p.subtitle {
+            color: #6e6e6e;
+            font-size: 14px;
+            margin-bottom: 26px;
+            font-weight: 500;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        #sum {
+            flex: 1;
+            padding: 13px 16px;
+            background: #131313;
+            border: 2px solid #262626;
+            border-radius: 10px;
+            color: #eaeaea;
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        #sum::placeholder { color: #5a5a5a; }
+        #sum:focus { border-color: #ff3b3b; }
+
+        button {
+            padding: 13px 20px;
+            background: #ff3b3b;
+            border: none;
+            border-radius: 10px;
+            color: #000;
+            font-family: 'Baloo 2', sans-serif;
+            font-weight: 800;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-4px);
+        }
+
+        button:active {
+            transform: translateY(0) scale(0.95);
+        }
+
+        #result {
+            margin-top: 26px;
+            display: flex;
+            flex-direction: column-reverse;
+            gap: 6px;
+            max-height: 320px;
+            overflow-y: auto;
+        }
+
+        #result p {
+            margin: 0;
+            padding: 12px 10px;
+            background: #131313;
+            border: 2px solid #2a2a2a;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 17px;
+            font-weight: 800;
+            opacity: 0;
+            transform: translateX(-30px);
+            animation: slide-stack 0.4s ease forwards;
+        }
+
+        #result p:nth-child(odd) {
+            transform: translateX(30px);
+        }
+
+        #result p:hover {
+            border-color: #ff3b3b;
+        }
+
+        @keyframes slide-stack {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h1>Sum Tower</h1>
+        <p class="subtitle">Each row stacks the running triangular sum</p>
+
+        <div class="input-row">
+            <input placeholder="Sum Of Num" id="sum">
+            <button id="button">BUILD</button>
+        </div>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+
+        let sum = document.getElementById("sum")
+        let button = document.getElementById("button")
+        let result = document.getElementById("result")
+
+        let sumy = () => {
+
+            let sumValue = sum.value
+            let total = 0
+            result.innerHTML = ""
+            for (x = 1; x <= sumValue; x++) {
+                let para = `<p style="animation-delay:${(x - 1) * 0.08}s">` + (x * (x + 1)) / 2 + "</p>"
+                result.innerHTML += para
+            }
+        }
+
+        button.addEventListener("click", sumy)
+
+    </script>
+
+</body>
+</html>
